@@ -1,0 +1,143 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local playerGui = player:WaitForChild("PlayerGui")
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "SpeedGui"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 320, 0, 140)
+frame.Position = UDim2.new(0, 50, 0, 50)
+frame.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+frame.Parent = screenGui
+
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(0, 200, 0, 30)
+titleLabel.Position = UDim2.new(0, 10, 0, 10)
+titleLabel.BackgroundTransparency = 1
+titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleLabel.TextSize = 16
+titleLabel.Font = Enum.Font.SourceSansBold
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+titleLabel.Text = "Speed Test (Local)"
+titleLabel.Parent = frame
+
+local resetButton = Instance.new("TextButton")
+resetButton.Size = UDim2.new(0, 90, 0, 30)
+resetButton.Position = UDim2.new(1, -100, 0, 10)
+resetButton.BackgroundColor3 = Color3.fromRGB(100, 100, 100)
+resetButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+resetButton.TextSize = 14
+resetButton.Font = Enum.Font.SourceSansBold
+resetButton.Text = "รีเซ็ต"
+resetButton.Parent = frame
+
+local speedLabel = Instance.new("TextLabel")
+speedLabel.Size = UDim2.new(0, 60, 0, 35)
+speedLabel.Position = UDim2.new(0, 10, 0, 50)
+speedLabel.BackgroundTransparency = 1
+speedLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+speedLabel.TextSize = 16
+speedLabel.Font = Enum.Font.SourceSansBold
+speedLabel.TextXAlignment = Enum.TextXAlignment.Left
+speedLabel.Text = "Speed:"
+speedLabel.Parent = frame
+
+local speedBox = Instance.new("TextBox")
+speedBox.Name = "SpeedBox"
+speedBox.Size = UDim2.new(0, 230, 0, 35)
+speedBox.Position = UDim2.new(0, 75, 0, 50)
+speedBox.BackgroundColor3 = Color3.fromRGB(240, 240, 240)
+speedBox.TextColor3 = Color3.fromRGB(0, 0, 0)
+speedBox.TextSize = 16
+speedBox.Font = Enum.Font.SourceSansBold
+speedBox.Text = "150"
+speedBox.Parent = frame
+
+local applyButton = Instance.new("TextButton")
+applyButton.Name = "ApplyButton"
+applyButton.Size = UDim2.new(0, 95, 0, 35)
+applyButton.Position = UDim2.new(0, 10, 0, 95)
+applyButton.BackgroundColor3 = Color3.fromRGB(150, 150, 150)
+applyButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+applyButton.TextSize = 16
+applyButton.Font = Enum.Font.SourceSansBold
+applyButton.Text = "ใช้"
+applyButton.Parent = frame
+
+local plusButton = Instance.new("TextButton")
+plusButton.Name = "PlusButton"
+plusButton.Size = UDim2.new(0, 95, 0, 35)
+plusButton.Position = UDim2.new(0, 112, 0, 95)
+plusButton.BackgroundColor3 = Color3.fromRGB(150, 150, 150)
+plusButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+plusButton.TextSize = 16
+plusButton.Font = Enum.Font.SourceSansBold
+plusButton.Text = "+5"
+plusButton.Parent = frame
+
+local minusButton = Instance.new("TextButton")
+minusButton.Name = "MinusButton"
+minusButton.Size = UDim2.new(0, 95, 0, 35)
+minusButton.Position = UDim2.new(0, 214, 0, 95)
+minusButton.BackgroundColor3 = Color3.fromRGB(150, 150, 150)
+minusButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+minusButton.TextSize = 16
+minusButton.Font = Enum.Font.SourceSansBold
+minusButton.Text = "-5"
+minusButton.Parent = frame
+
+local DEFAULT_SPEED = 16
+
+local function getHumanoid()
+	local character = player.Character
+	if character then
+		return character:FindFirstChildOfClass("Humanoid")
+	end
+	return nil
+end
+
+applyButton.MouseButton1Click:Connect(function()
+	local humanoid = getHumanoid()
+	if humanoid then
+		local newSpeed = tonumber(speedBox.Text)
+		if newSpeed then
+			humanoid.WalkSpeed = newSpeed
+		end
+	end
+end)
+
+plusButton.MouseButton1Click:Connect(function()
+	local currentSpeed = tonumber(speedBox.Text) or DEFAULT_SPEED
+	local newSpeed = currentSpeed + 5
+	speedBox.Text = tostring(newSpeed)
+	
+	local humanoid = getHumanoid()
+	if humanoid then
+		humanoid.WalkSpeed = newSpeed
+	end
+end)
+
+minusButton.MouseButton1Click:Connect(function()
+	local currentSpeed = tonumber(speedBox.Text) or DEFAULT_SPEED
+	local newSpeed = math.max(0, currentSpeed - 5)
+	speedBox.Text = tostring(newSpeed)
+	
+	local humanoid = getHumanoid()
+	if humanoid then
+		humanoid.WalkSpeed = newSpeed
+	end
+end)
+
+resetButton.MouseButton1Click:Connect(function()
+	speedBox.Text = tostring(DEFAULT_SPEED)
+	local humanoid = getHumanoid()
+	if humanoid then
+		humanoid.WalkSpeed = DEFAULT_SPEED
+	end
+end)
